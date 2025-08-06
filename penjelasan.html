@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Penjelasan Masalah</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+  <style>
+    .blog-card {
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .blog-card:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 8px 32px 0 #6366f199;
+    }
+    @media (max-width: 900px) {
+      .flex-wrap-responsive {
+        flex-direction: column;
+      }
+      .blog-card {
+        margin-top: 1.5rem;
+      }
+    }
+    .animate-fadein {
+      animation: fadeInUp 0.7s cubic-bezier(.4,2,.6,1);
+    }
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px);}
+      100% { opacity: 1; transform: translateY(0);}
+    }
+    .tips-section {
+      background: #f1f5f9;
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      margin-top: 2rem;
+      box-shadow: 0 2px 8px 0 #6366f122;
+    }
+    .tips-section h4 {
+      color: #2563eb;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .tips-section ul {
+      list-style: disc;
+      padding-left: 1.5rem;
+      color: #334155;
+    }
+  </style>
+</head>
+<body class="bg-blue-50 min-h-screen flex items-center justify-center">
+  <div class="bg-white border-2 border-blue-200 p-8 shadow-xl max-w-4xl w-full rounded-xl animate-fadein">
+    <div class="flex flex-wrap-responsive gap-8">
+      <div id="isiMasalah" class="flex-1 min-w-[250px]"></div>
+      <div id="blogSamping" class="w-full md:w-72 flex-shrink-0"></div>
+    </div>
+    <div id="tips" class="tips-section mt-8"></div>
+    <a href="user.html" class="mt-6 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">
+      Kembali
+    </a>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const masalah = params.get('masalah');
+    let isi = "";
+    let blog = "";
+    let tips = "";
+    let judul = "Penjelasan Masalah";
+
+    if (masalah === "jalanrusak") {
+      judul = "Jalan Rusak - Penjelasan";
+      isi = `
+        <h2 class="text-2xl font-bold text-blue-700 mb-2">Jalan Rusak</h2>
+        <p class="mb-3">Jalan berlubang, retak, bergelombang, atau permukaan aspal yang rusak dapat membahayakan pengguna jalan dan memperlambat arus lalu lintas.</p>
+        <ul class="list-disc pl-5 mb-3 text-blue-800">
+          <li>Sering menyebabkan kecelakaan lalu lintas.</li>
+          <li>Menghambat aktivitas masyarakat.</li>
+          <li>Biasanya terjadi akibat usia jalan, beban berlebih, atau genangan air.</li>
+        </ul>
+        <p class="text-sm text-gray-600">Laporkan dengan foto dan lokasi yang jelas agar segera ditindaklanjuti.</p>
+      `;
+      blog = `
+        <div class="blog-card bg-blue-100 rounded-xl shadow p-4 mb-4">
+          <h3 class="font-bold text-blue-800 mb-2 text-lg">Dampak Jalan Rusak</h3>
+          <a href="https://youtu.be/JNfHKWddwU8?si=ogpaQIUrOyhCjO98" target="_blank" class="block rounded overflow-hidden">
+            <img src="img/jalanrusak.png" alt="Dampak Jalan Rusak" class="rounded mb-2 w-full">
+            <span class="text-blue-700 underline text-sm">Tonton Video: Bahaya Jalan Rusak</span>
+          </a>
+        </div>
+      `;
+      tips = `
+        <h4>Tips Melaporkan Jalan Rusak</h4>
+        <ul>
+          <li>Ambil foto kondisi jalan dari beberapa sudut.</li>
+          <li>Cantumkan nama jalan dan patokan lokasi terdekat.</li>
+          <li>Laporkan segera jika membahayakan pengguna jalan.</li>
+        </ul>
+      `;
+    } else if (masalah === "lampumati") {
+      judul = "Lampu Mati - Penjelasan";
+      isi = `
+        <h2 class="text-2xl font-bold text-blue-700 mb-2">Lampu Mati</h2>
+        <p class="mb-3">Lampu penerangan jalan umum (PJU) yang tidak menyala di malam hari dapat meningkatkan risiko kejahatan dan kecelakaan.</p>
+        <ul class="list-disc pl-5 mb-3 text-blue-800">
+          <li>Area menjadi gelap dan rawan tindak kriminal.</li>
+          <li>Menyulitkan pengguna jalan di malam hari.</li>
+          <li>Penyebab: kerusakan lampu, kabel putus, atau gangguan listrik.</li>
+        </ul>
+        <p class="text-sm text-gray-600">Sertakan lokasi tiang lampu dan waktu kejadian saat melapor.</p>
+      `;
+      blog = `
+        <div class="blog-card bg-yellow-100 rounded-xl shadow p-4 mb-4">
+          <h3 class="font-bold text-yellow-800 mb-2 text-lg">Risiko Lampu Jalan Mati</h3>
+          <a href="https://youtu.be/GKnj_UXYj3Y?si=EqHAwLUgkwyHJpJp" target="_blank" class="block rounded overflow-hidden">
+            <img src="img/lampumati.png" alt="Risiko Lampu Jalan Mati" class="rounded mb-2 w-full">
+            <span class="text-yellow-700 underline text-sm">Tonton Video: Bahaya Lampu Jalan Mati</span>
+          </a>
+        </div>
+      `;
+      tips = `
+        <h4>Tips Melaporkan Lampu Mati</h4>
+        <ul>
+          <li>Catat nomor tiang lampu jika ada.</li>
+          <li>Sebutkan waktu lampu mati (malam/hari tertentu).</li>
+          <li>Ambil foto lokasi sekitar tiang lampu.</li>
+        </ul>
+      `;
+    } else if (masalah === "sampah") {
+      judul = "Sampah Menumpuk - Penjelasan";
+      isi = `
+        <h2 class="text-2xl font-bold text-blue-700 mb-2">Sampah Menumpuk</h2>
+        <p class="mb-3">Penumpukan sampah di lingkungan dapat menyebabkan bau tidak sedap, banjir, dan menjadi sarang penyakit.</p>
+        <ul class="list-disc pl-5 mb-3 text-blue-800">
+          <li>Mengganggu kenyamanan dan kesehatan warga.</li>
+          <li>Sering terjadi di TPS liar atau area publik.</li>
+          <li>Penyebab: keterlambatan pengangkutan atau kurangnya kesadaran masyarakat.</li>
+        </ul>
+      `;
+      blog = `
+        <div class="blog-card bg-green-100 rounded-xl shadow p-4 mb-4">
+          <h3 class="font-bold text-green-800 mb-2 text-lg">Bahaya Sampah Menumpuk</h3>
+          <a href="https://youtu.be/lAbu0znJ1W8?si=RUAqwE_A8-un40hM" target="_blank" class="block rounded overflow-hidden">
+            <img src="img/sampah.png" alt="Bahaya Sampah Menumpuk" class="rounded mb-2 w-full">
+            <span class="text-green-700 underline text-sm">Tonton Video: Dampak Sampah Menumpuk</span>
+          </a>
+        </div>
+      `;
+      tips = `
+        <h4>Tips Melaporkan Sampah Menumpuk</h4>
+        <ul>
+          <li>Ambil foto tumpukan sampah dari dekat dan jauh.</li>
+          <li>Sebutkan lokasi TPS atau area publik secara detail.</li>
+          <li>Laporkan jika sampah sudah lama tidak diangkut.</li>
+        </ul>
+      `;
+    } else if (masalah === "banjir") {
+      judul = "Banjir - Penjelasan";
+      isi = `
+        <h2 class="text-2xl font-bold text-blue-700 mb-2">Banjir</h2>
+        <p class="mb-3">Banjir dapat mengganggu aktivitas, merusak properti, dan membahayakan keselamatan warga.</p>
+        <ul class="list-disc pl-5 mb-3 text-blue-800">
+          <li>Biasanya terjadi akibat curah hujan tinggi atau saluran air tersumbat.</li>
+          <li>Dapat menyebabkan kerugian material dan korban jiwa.</li>
+          <li>Perlu penanganan cepat dari pemerintah setempat.</li>
+        </ul>
+      `;
+      blog = `
+        <div class="blog-card bg-blue-100 rounded-xl shadow p-4 mb-4">
+          <h3 class="font-bold text-blue-800 mb-2 text-lg">Mengapa Banjir Berbahaya?</h3>
+          <a href="https://youtu.be/5S-Gejk1aB8?si=51uUKodWkTqyONMr" target="_blank" class="block rounded overflow-hidden">
+            <img src="img/banjir.png" alt="Bahaya Banjir" class="rounded mb-2 w-full">
+            <span class="text-blue-700 underline text-sm">Tonton Video: Dampak Banjir</span>
+          </a>
+        </div>
+      `;
+      tips = `
+        <h4>Tips Melaporkan Banjir</h4>
+        <ul>
+          <li>Sebutkan lokasi banjir dan ketinggian air (misal: sebetis, selutut).</li>
+          <li>Ambil foto kondisi banjir dan lingkungan sekitar.</li>
+          <li>Laporkan jika ada warga yang membutuhkan evakuasi.</li>
+        </ul>
+      `;
+    } else if (masalah === "kabel") {
+      judul = "Kabel Terjuntai - Penjelasan";
+      isi = `
+        <h2 class="text-2xl font-bold text-blue-700 mb-2">Kabel Terjuntai</h2>
+        <p class="mb-3">Kabel listrik atau telepon yang terjuntai rendah sangat berbahaya bagi pengguna jalan dan warga sekitar.</p>
+        <ul class="list-disc pl-5 mb-3 text-blue-800">
+          <li>Risiko tersangkut kendaraan atau pejalan kaki.</li>
+          <li>Dapat menyebabkan korsleting atau kebakaran.</li>
+          <li>Segera laporkan agar petugas terkait dapat memperbaiki.</li>
+        </ul>
+        <p class="text-sm text-gray-600">Laporkan dengan foto dan lokasi kabel yang terjuntai.</p>
+      `;
+      blog = `
+        <div class="blog-card bg-red-100 rounded-xl shadow p-4 mb-4">
+          <h3 class="font-bold text-red-800 mb-2 text-lg">Bahaya Kabel Terjuntai</h3>
+          <a href="https://youtu.be/z2aP90srzPE?si=CpMC04CeQQflcx4-" target="_blank" class="block rounded overflow-hidden">
+            <img src="img/kabel.png" alt="Bahaya Kabel Terjuntai" class="rounded mb-2 w-full">
+            <span class="text-red-700 underline text-sm">Tonton Video: Dampak Kabel Terjuntai</span>
+          </a>
+        </div>
+      `;
+      tips = `
+        <h4>Tips Melaporkan Kabel Terjuntai</h4>
+        <ul>
+          <li>Ambil foto kabel dari beberapa sudut.</li>
+          <li>Sebutkan lokasi dan patokan terdekat (misal: depan toko X).</li>
+          <li>Laporkan jika kabel sangat rendah atau membahayakan.</li>
+        </ul>
+      `;
+    } else if (masalah === "saluran") {
+      judul = "Saluran Tersumbat - Penjelasan";
+      isi = `
+        <h2 class="text-2xl font-bold text-blue-700 mb-2">Saluran Tersumbat</h2>
+        <p class="mb-3">Saluran air yang tersumbat menyebabkan genangan dan banjir di lingkungan sekitar.</p>
+        <ul class="list-disc pl-5 mb-3 text-blue-800">
+          <li>Biasanya tersumbat sampah atau lumpur.</li>
+          <li>Mengganggu aktivitas warga dan menyebabkan bau tidak sedap.</li>
+          <li>Perlu pembersihan rutin oleh petugas kebersihan.</li>
+        </ul>
+        <p class="text-sm text-gray-600">Sertakan lokasi dan foto saluran yang tersumbat saat melapor.</p>
+      `;
+      blog = `
+        <div class="blog-card bg-indigo-100 rounded-xl shadow p-4 mb-4">
+          <h3 class="font-bold text-indigo-800 mb-2 text-lg">Dampak Saluran Tersumbat</h3>
+          <a href="https://youtu.be/lPnaarJ0g-4?si=0o0Ndeie6FWAaHo7" target="_blank" class="block rounded overflow-hidden">
+            <img src="img/tersumbat.png" alt="Dampak Saluran Tersumbat" class="rounded mb-2 w-full">
+            <span class="text-indigo-700 underline text-sm">Tonton Video: Bahaya Saluran Tersumbat</span>
+          </a>
+        </div>
+      `;
+      tips = `
+        <h4>Tips Melaporkan Saluran Tersumbat</h4>
+        <ul>
+          <li>Ambil foto saluran yang tersumbat dan sekitarnya.</li>
+          <li>Sebutkan lokasi dan patokan terdekat.</li>
+          <li>Laporkan jika genangan air sudah meluas.</li>
+        </ul>
+      `;
+    } else {
+      judul = "Kategori Tidak Ditemukan";
+      isi = `
+        <h2 class="text-2xl font-bold text-blue-700 mb-2">Kategori Tidak Ditemukan</h2>
+        <p class="mb-3">Silakan pilih kategori masalah dari halaman utama.</p>
+      `;
+      blog = "";
+      tips = `<a href="user.html" class="text-blue-600 underline">Kembali ke halaman utama</a>`;
+    }
+
+    document.title = judul;
+    document.getElementById("isiMasalah").innerHTML = isi;
+    document.getElementById("blogSamping").innerHTML = blog;
+    document.getElementById("tips").innerHTML = tips;
+  </script>
+</body>
+</html>

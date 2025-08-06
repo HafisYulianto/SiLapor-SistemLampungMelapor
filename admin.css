@@ -1,0 +1,5 @@
+.truncate-deskripsi {
+  max-width: 250px;
+  white-space: normal;    /* teks membungkus ke bawah */
+  word-break: break-word; /* kata panjang tetap membungkus */
+}

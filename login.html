@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login SiLapor</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background: linear-gradient(135deg, #6366f1 0%, #60a5fa 100%);
+      min-height: 100vh;
+    }
+    .login-card {
+      animation: fadeInUp 0.8s cubic-bezier(.4,2,.6,1);
+      box-shadow: 0 10px 32px 0 rgba(24,28,58,0.18), 0 2px 4px 0 rgba(24,28,58,0.08);
+      border: 1.5px solid #e0e7ff;
+      backdrop-filter: blur(2px);
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-pop {
+      transition: opacity 0.35s cubic-bezier(.4,2,.6,1), transform 0.35s cubic-bezier(.4,2,.6,1);
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      pointer-events: none;
+    }
+    .modal-pop.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .glass {
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 4px 24px 0 rgba(24,28,58,0.10);
+      border-radius: 1.25rem;
+      border: 1.5px solid #e0e7ff;
+      backdrop-filter: blur(4px);
+    }
+    .btn-glow {
+      box-shadow: 0 0 0 0 #6366f1;
+      transition: box-shadow 0.3s;
+    }
+    .btn-glow:focus, .btn-glow:hover {
+      box-shadow: 0 0 0 4px #6366f133;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+  <div class="login-card glass p-8 max-w-sm w-full">
+    <!-- Logo di atas judul -->
+    <div class="flex justify-center mb-4">
+      <img src="img/logo.png" alt="Logo SiLapor" class="w-16 h-16 rounded-full shadow" />
+    </div>
+    <h2 class="text-3xl font-extrabold text-center text-indigo-700 mb-2 tracking-wide drop-shadow">Login SiLapor</h2>
+    <p class="text-center text-gray-500 text-sm mb-6">Sistem Lampung Melapor</p>
+    <div id="roleButtons" class="flex flex-col gap-4 animate-fadeIn">
+      <button onclick="showAdminForm()" class="bg-indigo-600 btn-glow text-white py-2 rounded-lg hover:bg-indigo-700 font-semibold transition-all text-lg shadow">Login sebagai Admin</button>
+      <button onclick="login('user')" class="bg-blue-600 btn-glow text-white py-2 rounded-lg hover:bg-blue-700 font-semibold transition-all text-lg shadow">Login sebagai User</button>
+    </div>
+    <form id="adminForm" class="mt-6 hidden flex flex-col gap-3 animate-fadeIn" onsubmit="adminLogin(event)">
+      <input type="text" id="adminUsername" class="border-2 border-indigo-200 p-2 rounded-lg focus:ring-2 focus:ring-indigo-400" placeholder="Username Admin" required>
+      <input type="password" id="adminPassword" class="border-2 border-indigo-200 p-2 rounded-lg focus:ring-2 focus:ring-indigo-400" placeholder="Password Admin" required>
+      <button type="submit" class="bg-indigo-600 btn-glow text-white py-2 rounded-lg hover:bg-indigo-700 font-semibold transition-all text-lg shadow">Login Admin</button>
+      <button type="button" onclick="hideAdminForm()" class="text-sm text-gray-500 hover:underline">Batal</button>
+      <p id="loginError" class="text-red-600 text-sm mt-2"></p>
+    </form>
+  </div>
+
+  <!-- Modal Pop Up -->
+  <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 modal-pop">
+    <div class="bg-white rounded-xl shadow-lg p-6 max-w-xs w-full text-center">
+      <div class="text-green-600 text-4xl mb-2">✔️</div>
+      <div id="modalMsg" class="font-semibold text-lg mb-2"></div>
+      <button onclick="closeModal()" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    function showAdminForm() {
+      document.getElementById('adminForm').classList.remove('hidden');
+      document.getElementById('roleButtons').classList.add('hidden');
+      document.getElementById('roleText').classList.add('hidden'); // Tambahkan baris ini
+    }
+    function hideAdminForm() {
+      document.getElementById('adminForm').classList.add('hidden');
+      document.getElementById('roleButtons').classList.remove('hidden');
+      document.getElementById('roleText').classList.remove('hidden'); // Tambahkan baris ini
+      document.getElementById('loginError').textContent = '';
+    }
+    function login(role) {
+      if (role === 'admin') {
+        showAdminForm();
+      } else {
+        showModal("Login User berhasil! Anda akan diarahkan...");
+        setTimeout(() => {
+          window.location.href = 'user.html';
+        }, 1200);
+      }
+    }
+    function adminLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById('adminUsername').value;
+      const password = document.getElementById('adminPassword').value;
+      // Ganti username dan password di bawah sesuai kebutuhan
+      if (username === 'admin' && password === 'admin123') {
+        showModal("Login Admin berhasil! Anda akan diarahkan...");
+        setTimeout(() => {
+          window.location.href = 'admin.html';
+        }, 1200);
+      } else {
+        document.getElementById('loginError').textContent = 'Username atau password salah!';
+      }
+    }
+    function showModal(msg) {
+      document.getElementById('modalMsg').textContent = msg;
+      const modal = document.getElementById('loginModal');
+      modal.classList.add('show');
+      modal.style.opacity = '1';
+    }
+    function closeModal() {
+      const modal = document.getElementById('loginModal');
+      modal.classList.remove('show');
+      setTimeout(() => {
+        modal.style.opacity = '0';
+      }, 350);
+    }
+  </script>
+</body>
+</html>
